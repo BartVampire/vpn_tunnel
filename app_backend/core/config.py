@@ -1,0 +1,91 @@
+import os
+
+from pydantic import BaseModel, Field, PostgresDsn
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class RunConfiguration(BaseModel):
+    """
+    🚀 Конфигурация запуска приложения
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__RUN__")
+    host: str = "0.0.0.0"
+    port: int = 8000
+
+
+class ApiPrefix(BaseModel):
+    """
+    🌐 Префикс для API
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__API__")
+    prefix: str = "/api"
+
+
+class StructlogConfiguration(BaseModel):
+    """
+    📦 Конфигурация structlog
+    """
+
+    # Название переменных окружения
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__STRUCTLOG__")
+    level: str = "INFO"  # Уровень логирования
+    filename: str = "app.log"  # Имя лог-файла
+    max_size: int = 10 * 1024 * 1024  # 10 MB
+    backup_count: int = 10  # Количество бэкапов
+
+
+class PasswordWord(BaseModel):
+    """
+    📦 Конфигурация пароля
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__PASSWORD__")
+    first_pepper: str = Field(default=os.getenv("fastapi__password__first_pepper"))
+    second_pepper: str = Field(default=os.getenv("fastapi__password__second_pepper"))
+
+
+class DatabaseConfig(BaseModel):
+    """
+    📦 Конфигурация базы данных
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__DB__")
+    url: PostgresDsn = Field(default=os.getenv("FASTAPI__DB__URL"))
+    echo: bool = False  # Логирование SQL-запросов в консоль
+    echo_pool: bool = False  # Выводить логирование пула соединений
+    pool_size: int = 50  # Размер количества соединений в пуле
+    max_overflow: int = 10  # Количество превышения пула соединений
+
+    naming_convention: dict[str, str] = {
+        "ix": "ix_%(column_0_label)s",
+        "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+        "ck": "ck_%(table_name)s_%(constraint_name)s",
+        "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+        "pk": "pk_%(table_name)s",
+    }  # Правила именования таблиц в БД
+
+
+class Settings(BaseSettings):
+    """
+    ⚙️ Настройки приложения
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",  # Имя файла с переменными окружения
+        case_sensitive=False,  # Разрешить любой регистр в именах полей модели
+        env_nested_delimiter="__",  # Разделитель для вложенных переменных окружения
+        env_prefix="FASTAPI__",  # Префикс для переменных окружения
+        extra="allow",  # Разрешить дополнительные поля
+    )
+    run: RunConfiguration = RunConfiguration()  # Конфигурация запуска приложения
+    api: ApiPrefix = ApiPrefix()  # Конфигурация префикса для API
+    db: DatabaseConfig = DatabaseConfig()  # Конфигурация базы данной
+    password: PasswordWord = PasswordWord()  # Конфигурация для пароля
+    structlog: StructlogConfiguration = (
+        StructlogConfiguration()
+    )  # Конфигурация для structlog
+
+
+settings = Settings()
