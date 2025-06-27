@@ -1,8 +1,13 @@
 from typing import AsyncGenerator
 
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.ext.asyncio import (AsyncEngine, AsyncSession,
-                                    async_sessionmaker, create_async_engine)
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from core.structlog_config import log as logger
 
@@ -21,7 +26,27 @@ class DatabaseHelper:
         echo_pool: bool = False,  # Выводить логирование пула соединений
         pool_size: int = 5,  # Размер количества соединений в пуле
         max_overflow: int = 10,  # Количество превышения пула соединений
+        pool_timeout: float = 30.0,
+        pool_recycle: int = 3600,
+        pool_pre_ping: bool = True,
+        retry_attempts: int = 3,
+        retry_delay: float = 1.0,
     ):
+        """
+         Инициализация помощника БД:
+        :param url: URL подключения к БД
+        :param echo: Логирование SQL запросов
+        :param echo_pool: Логирование пула соединений
+        :param pool_size: Размер пула соединений
+        :param max_overflow: Максимальное превышение пула
+        :param pool_timeout: Таймаут получения соединения из пула
+        :param pool_recycle: Время жизни соединения в секундах
+        :param pool_pre_ping: Проверка соединения перед использованием
+        :param retry_attempts: Количество попыток при ошибках
+        :param retry_delay: Задержка между попытками
+        """
+        self.url = url
+
         self.engine: AsyncEngine = create_async_engine(
             url=url,
             echo=echo,
@@ -68,12 +93,46 @@ class DatabaseHelper:
             try:
                 async with session.begin():  # BEGIN … COMMIT/ROLLBACK
                     yield session
+            except IntegrityError as exc:
+                logger.error("Нарушение целостности данных", exc_info=exc)
+                if session:
+                    await session.rollback()
+                raise exc
             except SQLAlchemyError as exc:
                 logger.error("Ошибка БД, откатываю транзакцию", exc_info=exc)
                 await session.rollback()  # явный rollback, даже если begin уже откатил
                 raise exc
+            except Exception as exc:
+                # Неожиданные ошибки
+                logger.error("Неожиданная ошибка при работе с БД", exc_info=exc)
+                if session:
+                    await session.rollback()
+                raise
             finally:
                 await session.close()
+
+    # noinspection SqlNoDataSourceInspection
+    async def get_table_sizes(self) -> dict[str, int]:
+        """
+        Получение размеров таблиц в БД (для PostgreSQL)
+
+        :return: Словарь {имя_таблицы: размер_в_байтах}
+        """
+        if "postgresql" not in self.url:
+            return {}
+
+        query = """
+                SELECT
+                schemaname || '.' || tablename AS table_name,
+                pg_total_relation_size(schemaname||'.'||tablename) AS size_bytes
+                FROM pg_tables
+                WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
+                ORDER BY size_bytes DESC; \
+                """
+
+        async with self.session_getter() as session:
+            result = await session.execute(text(query))
+            return {row[0]: row[1] for row in result}
 
 
 db_helper = DatabaseHelper(
