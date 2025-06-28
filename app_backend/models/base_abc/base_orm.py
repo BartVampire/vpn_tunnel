@@ -1,8 +1,8 @@
 from typing import Any, Generic, Sequence, Type, TypeVar
 
 from fastapi import HTTPException, status
-from sqlalchemy import Executable, Result, func, select, and_
-from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+from sqlalchemy import Executable, Result, and_, func, select
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 

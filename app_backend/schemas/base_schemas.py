@@ -1,13 +1,8 @@
 from datetime import datetime
-from typing import Any, Optional, Generic, TypeVar
+from typing import Any, Generic, Optional, TypeVar
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    model_validator,
-    field_validator,
-)
+from pydantic import (BaseModel, ConfigDict, Field, field_validator,
+                      model_validator)
 
 # Типы для генериков
 T = TypeVar("T")
