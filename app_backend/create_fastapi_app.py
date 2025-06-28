@@ -8,7 +8,8 @@ from fastapi.openapi.docs import (
 )
 from fastapi.responses import ORJSONResponse
 
-from core import db_helper, log, settings
+from core import db_helper, log
+from services.cache.redis_cache import redis_cache_manager
 
 
 @asynccontextmanager
@@ -26,10 +27,12 @@ async def lifespan(app: FastAPI):  # pylint: disable=unused-argument
 
     # Запуск приложения
     log.info("Запуск приложения... starting server... :D")
+    await redis_cache_manager.connect()
     yield
     # Остановка приложения
     log.info("Завершение приложения... stopping server... Done!  :D")
     await db_helper.dispose()  # Закрытие соединения с базой данных
+    await redis_cache_manager.disconnect()
 
 
 def register_static_docs_routes(app: FastAPI):
