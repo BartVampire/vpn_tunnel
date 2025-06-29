@@ -172,6 +172,7 @@ class BaseORM(Generic[M]):
                 for key, value in update_data.items():
                     setattr(model, key, value)
             await self.session.flush()
+            await self.session.refresh(model)
             return model
         except Exception as exc:
             self.logger.error(

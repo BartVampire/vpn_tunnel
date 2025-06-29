@@ -8,7 +8,7 @@ from fastapi.openapi.docs import (
 )
 from fastapi.responses import ORJSONResponse
 
-from core import db_helper, log
+from core import db_helper, log, settings
 from services.cache.redis_cache import redis_cache_manager
 
 
@@ -46,7 +46,7 @@ def register_static_docs_routes(app: FastAPI):
     None. Функция регистрирует маршруты и не возвращает никакого значения.
     """
 
-    @app.get("/docsss", include_in_schema=False)
+    @app.get(f"{settings.api.prefix}/docsss", include_in_schema=False)
     async def custom_swagger_ui_html():
         """
         Возвращает пользовательскую страницу HTML для Swagger UI.
@@ -77,7 +77,7 @@ def register_static_docs_routes(app: FastAPI):
         """
         return get_swagger_ui_oauth2_redirect_html()
 
-    @app.get("/redoc", include_in_schema=False)
+    @app.get(f"{settings.api.prefix}/redoc", include_in_schema=False)
     async def redoc_html():
         """
         Возвращает страницу HTML для ReDoc.
