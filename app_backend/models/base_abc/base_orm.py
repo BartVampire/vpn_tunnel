@@ -449,8 +449,7 @@ class BaseORM(Generic[M]):
                 schema,
                 partial=True,
             )
-        else:
-            # Создаем новый
-            return await self.create_object(
-                schema,
-            )
+        # Создаем новый
+        return await self.create_object(
+            schema,
+        )

@@ -4,6 +4,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from starlette.responses import JSONResponse
 
+from api import router as main_router
 from core import log as logger
 from core import settings
 from create_fastapi_app import create_app
@@ -13,6 +14,8 @@ main_app = create_app(
 )
 
 main_app.exception_handler(RequestValidationError)
+
+main_app.include_router(main_router)
 
 
 async def validation_exception_handler(

@@ -1,4 +1,5 @@
-from .base_model import BaseExtendedModelABC, BaseModelABC, BaseSoftDeleteModelABC
+from .base_model import (BaseExtendedModelABC, BaseModelABC,
+                         BaseSoftDeleteModelABC)
 from .base_orm import BaseORM
 
 __all__ = [

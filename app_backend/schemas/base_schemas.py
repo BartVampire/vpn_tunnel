@@ -1,8 +1,7 @@
 from datetime import datetime
 from typing import Any, Generic, Optional, TypeVar
 
-from pydantic import (BaseModel, ConfigDict, Field, field_validator,
-                      model_validator)
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 # Типы для генериков
 T = TypeVar("T")
@@ -37,9 +36,9 @@ class BaseModelSchema(BaseModel):
         def convert_value(value):
             if isinstance(value, datetime):
                 return value.isoformat()
-            elif isinstance(value, set):
+            if isinstance(value, set):
                 return list(value)
-            elif hasattr(value, "model_dump"):
+            if hasattr(value, "model_dump"):
                 return value.model_dump()
             return value
 
