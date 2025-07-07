@@ -1,6 +1,6 @@
 import uuid as uuid_pkg
 from datetime import datetime
-from typing import Optional, TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING, List
 
 from sqlalchemy import BigInteger, Boolean, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -9,6 +9,7 @@ from models.base_abc import BaseSoftDeleteModelABC
 
 if TYPE_CHECKING:
     from models import TrackingSource
+    from models import Payment
 
 
 class User(BaseSoftDeleteModelABC):
@@ -78,4 +79,10 @@ class User(BaseSoftDeleteModelABC):
         foreign_keys=[source_code],
         primaryjoin="User.source_code == TrackingSource.code",
         viewonly=True,
+    )
+    payments: Mapped[List["Payment"]] = relationship(
+        "Payment",
+        back_populates="user",
+        lazy="dynamic",
+        cascade="all, delete-orphan",
     )

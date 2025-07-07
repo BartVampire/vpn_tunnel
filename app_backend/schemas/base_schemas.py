@@ -70,10 +70,11 @@ class PaginationResponseSchema(BaseModelSchema, Generic[T]):
     total: int = Field(ge=0, description="Общее количество записей")
     limit: int = Field(ge=1, description="Лимит записей")
     offset: int = Field(ge=0, description="Смещение")
-    pages: int = Field(ge=0, description="Общее количество страниц")
-    current_page: int = Field(ge=1, description="Текущая страница")
-    has_next: bool = Field(description="Есть ли следующая страница")
-    has_prev: bool = Field(description="Есть ли предыдущая страница")
+
+    pages: Optional[int] = Field(None, ge=0, description="Общее количество страниц")
+    current_page: Optional[int] = Field(None, ge=1, description="Текущая страница")
+    has_next: Optional[bool] = Field(None, description="Есть ли следующая страница")
+    has_prev: Optional[bool] = Field(None, description="Есть ли предыдущая страница")
 
     @model_validator(mode="after")
     def calculate_pages(self):

@@ -13,8 +13,10 @@ backend = [
     "fastapi>=0.115.14",
     "gunicorn>=23.0.0",
     "orjson>=3.10.18",
+    "psycopg>=3.2.9",
     "pydantic-settings>=2.10.1",
     "redis>=6.2.0",
+    "sqladmin>=0.21.0",
     "structlog>=25.4.0",
     "uvicorn>=0.34.3",
 ]

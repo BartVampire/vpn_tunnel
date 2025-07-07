@@ -1,14 +1,12 @@
 from typing import Any, Dict, List, Optional, Sequence
 
 from sqlalchemy import and_, func, not_, select
-from sqlalchemy.orm import selectinload
 
 from models.base_abc import BaseORM
 from models.user import User
 from schemas.tracking_source_schemas import TrackingSourceUpdateSchema
 
-# TODO: Убрать комментарий когда будет готова полноценная модель Payment
-# from models.payment import Payment
+from models.payment.payment_model import Payment
 from .tracking_source_model import TrackingSource
 
 
@@ -56,20 +54,18 @@ class TrackingSourceORM(BaseORM["TrackingSource"]):
             )
 
             # Подзапрос для подсчёта платежей
-            # TODO: Раскомментировать когда будет готова модель Payment
-            payments_subq = select(func.literal(0)).scalar_subquery()
-            # payments_subq = (
-            #     select(func.count(func.distinct(Payment.telegram_id)))
-            #     .join(User, Payment.telegram_id == User.telegram_id)
-            #     .where(
-            #         and_(
-            #             User.source_code == TrackingSource.code,
-            #             Payment.status == "success"
-            #         )
-            #     )
-            #     .correlate(TrackingSource)
-            #     .scalar_subquery()
-            # )
+            payments_subq = (
+                select(func.count(func.distinct(Payment.telegram_id)))
+                .join(User, Payment.telegram_id == User.telegram_id)
+                .where(
+                    and_(
+                        User.source_code == TrackingSource.code,
+                        Payment.status == "success",
+                    )
+                )
+                .correlate(TrackingSource)
+                .scalar_subquery()
+            )
 
             # Основной запрос
             query = select(
@@ -145,50 +141,46 @@ class TrackingSourceORM(BaseORM["TrackingSource"]):
             )
 
             # Уникальные плательщики
-            # TODO: Раскомментировать когда будет готова модель Payment
-            payments_subq = select(func.literal(0)).scalar_subquery()
-            # payments_subq = (
-            #     select(func.count(func.distinct(Payment.telegram_id)))
-            #     .join(User, Payment.telegram_id == User.telegram_id)
-            #     .where(
-            #         and_(
-            #             User.source_code == code,
-            #             Payment.status == "success",
-            #             not_(Payment.payment_system.in_(["coupon", "referral"]))
-            #         )
-            #     )
-            #     .scalar_subquery()
-            # )
+            payments_subq = (
+                select(func.count(func.distinct(Payment.telegram_id)))
+                .join(User, Payment.telegram_id == User.telegram_id)
+                .where(
+                    and_(
+                        User.source_code == code,
+                        Payment.status == "success",
+                        not_(Payment.payment_system.in_(["coupon", "referral"])),
+                    )
+                )
+                .scalar_subquery()
+            )
 
             # Общая сумма платежей
-            amount_subq = select(func.literal(0)).scalar_subquery()
-            # amount_subq = (
-            #     select(func.coalesce(func.sum(Payment.amount), 0))
-            #     .join(User, Payment.telegram_id == User.telegram_id)
-            #     .where(
-            #         and_(
-            #             User.source_code == code,
-            #             Payment.status == "success",
-            #             not_(Payment.payment_system.in_(["coupon", "referral"]))
-            #         )
-            #     )
-            #     .scalar_subquery()
-            # )
+            amount_subq = (
+                select(func.coalesce(func.sum(Payment.amount), 0))
+                .join(User, Payment.telegram_id == User.telegram_id)
+                .where(
+                    and_(
+                        User.source_code == code,
+                        Payment.status == "success",
+                        not_(Payment.payment_system.in_(["coupon", "referral"])),
+                    )
+                )
+                .scalar_subquery()
+            )
 
             # Средний чек
-            avg_payment_subq = select(func.literal(0)).scalar_subquery()
-            # avg_payment_subq = (
-            #     select(func.coalesce(func.avg(Payment.amount), 0))
-            #     .join(User, Payment.telegram_id == User.telegram_id)
-            #     .where(
-            #         and_(
-            #             User.source_code == code,
-            #             Payment.status == "success",
-            #             not_(Payment.payment_system.in_(["coupon", "referral"]))
-            #         )
-            #     )
-            #     .scalar_subquery()
-            # )
+            avg_payment_subq = (
+                select(func.coalesce(func.avg(Payment.amount), 0))
+                .join(User, Payment.telegram_id == User.telegram_id)
+                .where(
+                    and_(
+                        User.source_code == code,
+                        Payment.status == "success",
+                        not_(Payment.payment_system.in_(["coupon", "referral"])),
+                    )
+                )
+                .scalar_subquery()
+            )
 
             # Основной запрос
             query = select(

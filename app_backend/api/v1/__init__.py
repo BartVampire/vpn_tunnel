@@ -2,7 +2,11 @@ from fastapi import APIRouter
 
 from .tracking_source import tracking_source_router
 from .user import user_router
+from .tariff import tariff_routers
+from .payment import payment_routers
 
-api_router = APIRouter()
-api_router.include_router(user_router, prefix="/v1")
-api_router.include_router(tracking_source_router, prefix="/v1")
+api_router = APIRouter(prefix="/v1")
+api_router.include_router(user_router)
+api_router.include_router(tracking_source_router)
+api_router.include_router(tariff_routers)
+api_router.include_router(payment_routers)

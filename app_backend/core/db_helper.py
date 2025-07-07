@@ -1,9 +1,15 @@
-from typing import AsyncGenerator
+from contextlib import contextmanager
+from typing import AsyncGenerator, Generator
 
-from sqlalchemy import text
+from sqlalchemy import text, make_url, Engine
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.ext.asyncio import (AsyncEngine, AsyncSession,
-                                    async_sessionmaker, create_async_engine)
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import sessionmaker, Session
 
 from core.structlog_config import log as logger
 
@@ -42,7 +48,7 @@ class DatabaseHelper:
         :param retry_delay: Задержка между попытками
         """
         self.url = url
-
+        # 1) Async-движок
         self.engine: AsyncEngine = create_async_engine(
             url=url,
             echo=echo,
@@ -58,6 +64,54 @@ class DatabaseHelper:
             expire_on_commit=False,  # Сами следим за изменениями в БД
         )  # Создание фабрики сессий для асинхронной работы с БД
 
+        # 2) Sync-движок
+        self.sync_engine: Engine = self._make_sync_engine(
+            pool_size=pool_size,
+            max_overflow=max_overflow,
+            pool_timeout=pool_timeout,
+            pool_recycle=pool_recycle,
+            pool_pre_ping=pool_pre_ping,
+            echo=echo_pool,
+        )
+        self.sync_session_factory: sessionmaker[Session] = sessionmaker(
+            bind=self.sync_engine,
+            autoflush=False,
+            autocommit=False,
+            expire_on_commit=False,
+        )
+
+    def _make_sync_engine(
+        self,
+        *,
+        pool_size: int,
+        max_overflow: int,
+        pool_timeout: float,
+        pool_recycle: int,
+        pool_pre_ping: bool,
+        echo: bool,
+    ) -> Engine:
+        """
+        Построить синхронный Engine на основе self.url.
+
+        Меняет драйвер `…+asyncpg` → `…+psycopg2`
+        и `…+aiosqlite` → `sqlite`.
+        """
+        url_obj = make_url(self.url)
+        if url_obj.drivername.endswith("+asyncpg"):
+            url_obj = url_obj.set(drivername="postgresql+psycopg")
+        from sqlalchemy import create_engine  # локальный импорт, чтобы не тянуть зря
+
+        return create_engine(
+            url_obj,
+            echo=echo,
+            pool_size=pool_size,
+            max_overflow=max_overflow,
+            pool_timeout=pool_timeout,
+            pool_recycle=pool_recycle,
+            pool_pre_ping=pool_pre_ping,
+            future=True,
+        )
+
     async def dispose(self) -> None:  # Закрытие соединения с базой данных
         """
         Закрывает соединение с базой данных.
@@ -68,7 +122,8 @@ class DatabaseHelper:
 
         :return: None
         """
-        await self.engine.dispose()  # Закрытие подключения к БД
+        await self.engine.dispose()  # Закрытие подключения к БД (асинхронное)
+        self.sync_engine.dispose()
 
     async def session_getter(
         self,
@@ -90,22 +145,56 @@ class DatabaseHelper:
                 async with session.begin():  # BEGIN … COMMIT/ROLLBACK
                     yield session
             except IntegrityError as exc:
-                logger.error("Нарушение целостности данных", exc_info=exc)
+                logger.error(
+                    "Нарушение целостности данных (асинхронная сессия)", exc_info=exc
+                )
                 if session:
                     await session.rollback()
                 raise exc
             except SQLAlchemyError as exc:
-                logger.error("Ошибка БД, откатываю транзакцию", exc_info=exc)
+                logger.error(
+                    "Ошибка БД, откатываю транзакцию (асинхронная сессия)", exc_info=exc
+                )
                 await session.rollback()  # явный rollback, даже если begin уже откатил
                 raise exc
             except Exception as exc:
                 # Неожиданные ошибки
-                logger.error("Неожиданная ошибка при работе с БД", exc_info=exc)
+                logger.error(
+                    "Неожиданная ошибка при работе с БД (асинхронная сессия)",
+                    exc_info=exc,
+                )
                 if session:
                     await session.rollback()
                 raise
             finally:
                 await session.close()
+
+    @contextmanager
+    def sync_session_getter(self) -> Generator[Session, None, None]:
+        session = self.sync_session_factory()
+        try:
+            with session.begin():  # BEGIN ... COMMIT/ROLLBACK
+                yield session
+        except IntegrityError as e:
+            logger.error("Нарушение целостности данных (синхронная сессия)", exc_info=e)
+            if session:
+                session.rollback()
+            raise e
+        except SQLAlchemyError as e:
+            logger.error(
+                "Ошибка БД, откатываю транзакцию (асинхронная сессия)", exc_info=e
+            )
+            session.rollback()  # явный rollback, даже если begin уже откатил
+            raise e
+        except Exception as exc:
+            logger.error(
+                "Неожиданная ошибка при работе с БД (синхронная сессия)", exc_info=exc
+            )
+            if session:
+                session.rollback()
+            raise
+        finally:
+            session.close()
 
     # noinspection SqlNoDataSourceInspection
     async def get_table_sizes(self) -> dict[str, int]:
