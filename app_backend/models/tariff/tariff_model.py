@@ -16,6 +16,7 @@ from models.base_abc import BaseExtendedModelABC
 
 if TYPE_CHECKING:
     from models.payment.payment_model import Payment
+    from models.key.key_model import Key
 
 
 class TariffPeriod(str, Enum):
@@ -185,6 +186,11 @@ class Tariff(BaseExtendedModelABC):
     # Связи
     payments: Mapped[List["Payment"]] = relationship(
         "Payment",
+        back_populates="tariff",
+        lazy="dynamic",
+    )
+    keys: Mapped[List["Key"]] = relationship(
+        "Key",
         back_populates="tariff",
         lazy="dynamic",
     )

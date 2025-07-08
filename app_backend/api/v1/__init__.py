@@ -4,9 +4,13 @@ from .tracking_source import tracking_source_router
 from .user import user_router
 from .tariff import tariff_routers
 from .payment import payment_routers
+from .key import key_routers
+from .server import server_routers
 
 api_router = APIRouter(prefix="/v1")
 api_router.include_router(user_router)
 api_router.include_router(tracking_source_router)
 api_router.include_router(tariff_routers)
 api_router.include_router(payment_routers)
+api_router.include_router(key_routers)
+api_router.include_router(server_routers)

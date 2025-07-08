@@ -10,6 +10,7 @@ from models.base_abc import BaseSoftDeleteModelABC
 if TYPE_CHECKING:
     from models import TrackingSource
     from models import Payment
+    from models import Key
 
 
 class User(BaseSoftDeleteModelABC):
@@ -84,5 +85,10 @@ class User(BaseSoftDeleteModelABC):
         "Payment",
         back_populates="user",
         lazy="dynamic",
+        cascade="all, delete-orphan",
+    )
+    keys: Mapped[List["Key"]] = relationship(
+        "Key",
+        back_populates="user",
         cascade="all, delete-orphan",
     )
