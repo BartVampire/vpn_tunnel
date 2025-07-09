@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from models import TrackingSource
     from models import Payment
     from models import Key
+    from models import Notification
 
 
 class User(BaseSoftDeleteModelABC):
@@ -91,6 +92,23 @@ class User(BaseSoftDeleteModelABC):
         "Key",
         back_populates="user",
         cascade="all, delete-orphan",
+    )
+    notifications: Mapped[List["Notification"]] = relationship(
+        argument="Notification", back_populates="user", cascade="all, delete-orphan"
+    )
+    # ← этот пользователь - «приглашённый»
+    referral_as_referred = relationship(
+        "Referral",
+        uselist=False,  # один-к-одному
+        foreign_keys="[Referral.referred_tg_id]",
+        back_populates="referred_user",
+    )
+
+    # ← этот пользователь - «реферер», у него может быть много приглашённых
+    referrals_as_referrer = relationship(
+        "Referral",
+        foreign_keys="[Referral.referrer_tg_id]",
+        back_populates="referrer_user",
     )
 
     def __repr__(self):

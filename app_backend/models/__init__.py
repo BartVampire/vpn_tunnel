@@ -6,6 +6,8 @@ from .tariff import Tariff
 from .server import Server
 from .key import Key
 from .coupon import Coupon, CouponUsage
+from .notification import Notification
+from .referral import Referral
 
 __all__ = [
     "BaseModelABC",
@@ -18,4 +20,6 @@ __all__ = [
     "Key",
     "Coupon",
     "CouponUsage",
+    "Notification",
+    "Referral",
 ]

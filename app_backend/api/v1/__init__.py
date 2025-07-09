@@ -7,6 +7,8 @@ from .payment import payment_routers
 from .key import key_routers
 from .server import server_routers
 from .coupon import coupon_routers
+from .notification import notification_routers
+from .referral import referral_routers
 
 api_router = APIRouter(prefix="/v1")
 api_router.include_router(user_router)
@@ -16,3 +18,6 @@ api_router.include_router(payment_routers)
 api_router.include_router(key_routers)
 api_router.include_router(server_routers)
 api_router.include_router(coupon_routers)
+
+api_router.include_router(notification_routers)
+api_router.include_router(referral_routers)

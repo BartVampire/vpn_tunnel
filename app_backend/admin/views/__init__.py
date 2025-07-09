@@ -6,6 +6,8 @@ from .payment_admin import PaymentAdmin
 from .key_admin import KeyAdmin
 from .coupon_admin import CouponAdmin
 from .coupon_usage_admin import CouponUsageAdmin
+from .referral_admin import ReferralAdmin
+from .notification_admin import NotificationAdmin
 
 __all__ = [
     "UsersAdminView",
@@ -16,4 +18,6 @@ __all__ = [
     "KeyAdmin",
     "CouponAdmin",
     "CouponUsageAdmin",
+    "ReferralAdmin",
+    "NotificationAdmin",
 ]
