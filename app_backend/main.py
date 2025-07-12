@@ -2,6 +2,7 @@ import uvicorn
 from fastapi import Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
+from prometheus_fastapi_instrumentator import Instrumentator
 from sqladmin import Admin
 from starlette.responses import JSONResponse
 
@@ -13,6 +14,11 @@ from create_fastapi_app import create_app
 
 main_app = create_app(
     create_custom_static_urls=True  # Создание статических роутеров документации (Swagger)
+)
+# Настройка prometheus (metrics)
+instrumentator = Instrumentator()
+instrumentator.instrument(app=main_app).expose(
+    app=main_app, endpoint=settings.api.prefix + "/project_d_metrics"
 )
 
 main_app.exception_handler(RequestValidationError)
