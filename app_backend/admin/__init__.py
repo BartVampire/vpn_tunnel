@@ -9,6 +9,9 @@ from .views import (
     CouponUsageAdmin,
     ReferralAdmin,
     NotificationAdmin,
+    ManualBanAdmin,
+    BlockedUserAdmin,
+    GiftAdmin,
 )
 
 views = [
@@ -22,4 +25,7 @@ views = [
     CouponUsageAdmin,
     ReferralAdmin,
     NotificationAdmin,
+    ManualBanAdmin,
+    BlockedUserAdmin,
+    GiftAdmin,
 ]
