@@ -9,6 +9,8 @@ from .server import server_routers
 from .coupon import coupon_routers
 from .notification import notification_routers
 from .referral import referral_routers
+from .ban import ban_routers
+from .gift import gift_routers
 
 api_router = APIRouter(prefix="/v1")
 api_router.include_router(user_router)
@@ -21,3 +23,5 @@ api_router.include_router(coupon_routers)
 
 api_router.include_router(notification_routers)
 api_router.include_router(referral_routers)
+api_router.include_router(ban_routers)
+api_router.include_router(gift_routers)

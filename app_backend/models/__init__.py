@@ -8,6 +8,8 @@ from .key import Key
 from .coupon import Coupon, CouponUsage
 from .notification import Notification
 from .referral import Referral
+from .ban import ManualBan, BlockedUser
+from .gift import Gift
 
 __all__ = [
     "BaseModelABC",
@@ -22,4 +24,7 @@ __all__ = [
     "CouponUsage",
     "Notification",
     "Referral",
+    "ManualBan",
+    "BlockedUser",
+    "Gift",
 ]

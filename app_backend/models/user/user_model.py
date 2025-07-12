@@ -12,6 +12,8 @@ if TYPE_CHECKING:
     from models import Payment
     from models import Key
     from models import Notification
+    from models import ManualBan
+    from models import BlockedUser
 
 
 class User(BaseSoftDeleteModelABC):
@@ -109,6 +111,39 @@ class User(BaseSoftDeleteModelABC):
         "Referral",
         foreign_keys="[Referral.referrer_tg_id]",
         back_populates="referrer_user",
+    )
+
+    manual_bans = relationship(
+        "ManualBan",
+        foreign_keys="ManualBan.telegram_id",
+        back_populates="banned_user",
+    )
+    issued_bans = relationship(
+        "ManualBan",
+        foreign_keys="ManualBan.banned_by",
+        back_populates="admin_who_banned",
+    )
+    removed_bans = relationship(
+        "ManualBan",
+        foreign_keys="ManualBan.unbanned_by",
+        back_populates="admin_who_unbanned",
+    )
+    bot_blocks = relationship(
+        "BlockedUser",
+        foreign_keys="BlockedUser.telegram_id",
+        back_populates="user",
+    )
+    sent_gifts = relationship(
+        "Gift",
+        foreign_keys="Gift.sender_tg_id",
+        back_populates="sender",
+        cascade="all, delete-orphan",
+    )
+    received_gifts = relationship(
+        "Gift",
+        foreign_keys="Gift.recipient_tg_id",
+        back_populates="recipient",
+        cascade="all, delete-orphan",
     )
 
     def __repr__(self):

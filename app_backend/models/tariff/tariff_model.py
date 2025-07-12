@@ -194,6 +194,10 @@ class Tariff(BaseExtendedModelABC):
         back_populates="tariff",
         lazy="dynamic",
     )
+    gifts = relationship(
+        "Gift",
+        back_populates="tariff",
+    )
 
     def __repr__(self) -> str:
         return (

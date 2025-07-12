@@ -8,6 +8,9 @@ from .coupon_admin import CouponAdmin
 from .coupon_usage_admin import CouponUsageAdmin
 from .referral_admin import ReferralAdmin
 from .notification_admin import NotificationAdmin
+from .manual_ban_admin import ManualBanAdmin
+from .blocked_user_admin import BlockedUserAdmin
+from .gift_admin import GiftAdmin
 
 __all__ = [
     "UsersAdminView",
@@ -20,4 +23,7 @@ __all__ = [
     "CouponUsageAdmin",
     "ReferralAdmin",
     "NotificationAdmin",
+    "ManualBanAdmin",
+    "BlockedUserAdmin",
+    "GiftAdmin",
 ]
