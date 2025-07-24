@@ -16,6 +16,7 @@ backend = [
     "prometheus-fastapi-instrumentator>=7.1.0",
     "psycopg>=3.2.9",
     "pydantic-settings>=2.10.1",
+    "pyjwt>=2.10.1",
     "redis>=6.2.0",
     "sqladmin>=0.21.0",
     "structlog>=25.4.0",
@@ -26,4 +27,8 @@ dev = [
     "isort>=6.0.1",
     "mypy>=1.16.1",
     "pylint>=3.3.7",
+]
+frontend = [
+    "aiogram>=3.21.0",
+    "aiohttp>=3.12.14",
 ]

@@ -5,6 +5,9 @@ build/
 dist/
 wheels/
 *.egg-info
+certs/
+jwt-private.pem
+jwt-public.pem
 
 # Virtual environments
 .venv
