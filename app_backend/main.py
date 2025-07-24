@@ -8,18 +8,21 @@ from create_fastapi_app import create_app
 from fastapi import Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
-from prometheus_fastapi_instrumentator import Instrumentator
 from sqladmin import Admin
 from starlette.responses import JSONResponse
+from services.monitoring import monitoring_service
 
 main_app = create_app(
     create_custom_static_urls=True  # Создание статических роутеров документации (Swagger)
 )
-# Настройка prometheus (metrics)
-instrumentator = Instrumentator()
+# Настройка Sentry
+monitoring_service.setup_sentry(service_name="vpn-backend")
+
+# Настройка Prometheus
+instrumentator = monitoring_service.setup_prometheus(app_name="vpn_backend")
 instrumentator.instrument(app=main_app).expose(
-    app=main_app, endpoint=settings.api.prefix + "/project_d_metrics"
-)
+    app=main_app, endpoint=settings.api.prefix + settings.metrics.endpoint
+)  # Добавляет /metrics эндпоинт
 
 main_app.exception_handler(RequestValidationError)
 
@@ -32,6 +35,8 @@ admin = Admin(
 )
 for admin_view in views:
     admin.add_view(admin_view)
+
+print(f"Роутеры: {main_app.routes}")
 
 
 async def validation_exception_handler(

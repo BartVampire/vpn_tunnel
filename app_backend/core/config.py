@@ -15,6 +15,30 @@ class RunConfiguration(BaseModel):
     model_config = SettingsConfigDict(env_prefix="FASTAPI__RUN__")
     host: str = "0.0.0.0"
     port: int = 8000
+    app_name: str = "VPN Bot Backend"  # Название приложения
+    debug: bool = False  # Режим отладки
+    environment: str = "production"  # Окружение (production, development, testing)
+    version: str = "1.0.0"  # Версия приложения
+
+
+class MetricsConfig(BaseModel):
+    """📊 Настройки Prometheus‑инструментатора"""
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__METRICS__")
+    # Включение метрик. Если None, состояние определяется переменной окружения.
+    enabled: bool | None = Field(  # ← True / False / None
+        default=None,
+        description="Если None – смотрим на переменную окружения",
+    )
+
+    # URL для доступа к метрикам, по умолчанию "/metrics".
+    endpoint: str = "/metrics"  # URL, по которому отдаём метрики
+    # Указывает, следует ли группировать статус-коды HTTP.
+    group_status_codes: bool = True  # should_group_status_codes
+    # Указывает, следует ли игнорировать неразмеченные метрики.
+    ignore_untemplated: bool = True  # should_ignore_untemplated
+    # Указывает, следует ли отслеживать запросы, находящиеся в процессе выполнения.
+    instrument_inprogress: bool = True  # should_instrument_requests_inprogress
 
 
 class ApiPrefix(BaseModel):
@@ -124,6 +148,23 @@ class DatabaseConfig(BaseModel):
     }  # Правила именования таблиц в БД
 
 
+class MonitoringConfig(BaseModel):
+    """
+    📈 Настройки мониторинга / Sentry
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__MONITORING__")
+
+    # DSN проекта в Sentry (https://<PUBLIC_KEY>@sentry.io/<PROJECT_ID>)
+    sentry_dsn: str | None = Field(default=os.getenv("FASTAPI__MONITORING__SENTRY_DSN"))
+
+    # Доля транзакций для Performance Monitoring (0.0 – 1.0)
+    sentry_traces_sample_rate: float = Field(default=1.0, ge=0.0, le=1.0)
+
+    # Доля транзакций, которые будут профилироваться (0.0 – 1.0)
+    sentry_profiles_sample_rate: float = Field(default=0.2, ge=0.0, le=1.0)
+
+
 class Settings(BaseSettings):
     """
     ⚙️ Настройки приложения
@@ -145,6 +186,8 @@ class Settings(BaseSettings):
     )  # Конфигурация для structlog
     redis: RedisConfiguration = RedisConfiguration()  # Конфигурация для Redis
     jwt: JWTConfig = JWTConfig()  # Конфигурация для JWT
+    monitoring: MonitoringConfig = MonitoringConfig()  # Конфигурация для мониторинга
+    metrics: MetricsConfig = MetricsConfig()  # Конфигурация для метрик
 
 
 settings = Settings()
