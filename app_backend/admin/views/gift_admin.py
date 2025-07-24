@@ -1,6 +1,5 @@
-from sqladmin import ModelView
-
 from models.gift import Gift
+from sqladmin import ModelView
 
 
 class GiftAdmin(ModelView, model=Gift):

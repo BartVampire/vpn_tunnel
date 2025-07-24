@@ -5,9 +5,8 @@ from functools import wraps
 from typing import Any, Callable, Optional
 
 import redis.asyncio as redis
-from redis.exceptions import ConnectionError, RedisError, TimeoutError
-
 from core import log, settings
+from redis.exceptions import ConnectionError, RedisError, TimeoutError
 
 
 class RedisCacheManager:

@@ -1,16 +1,16 @@
 import uvicorn
+from admin import views
+from api import router as main_router
+from core import db_helper
+from core import log as logger
+from core import settings
+from create_fastapi_app import create_app
 from fastapi import Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from prometheus_fastapi_instrumentator import Instrumentator
 from sqladmin import Admin
 from starlette.responses import JSONResponse
-
-from admin import views
-from api import router as main_router
-from core import log as logger, db_helper
-from core import settings
-from create_fastapi_app import create_app
 
 main_app = create_app(
     create_custom_static_urls=True  # Создание статических роутеров документации (Swagger)

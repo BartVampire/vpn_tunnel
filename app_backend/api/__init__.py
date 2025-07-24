@@ -1,6 +1,5 @@
-from fastapi import APIRouter
-
 from core import settings
+from fastapi import APIRouter
 
 from .v1 import api_router as v1_router
 

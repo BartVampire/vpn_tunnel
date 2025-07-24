@@ -1,25 +1,19 @@
 from typing import Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.server.server_orm import ServerORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.server_schemas import (
-    ClusterResponseSchema,
-    ServerCreateSchema,
-    ServerFilterSchema,
-    ServerHealthCheckSchema,
-    ServerRegion,
-    ServerResponseSchema,
-    ServerSelectionSchema,
-    ServerStatsSchema,
-    ServerStatus,
-    ServerUpdateSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.server_schemas import (ClusterResponseSchema, ServerCreateSchema,
+                                    ServerFilterSchema,
+                                    ServerHealthCheckSchema, ServerRegion,
+                                    ServerResponseSchema,
+                                    ServerSelectionSchema, ServerStatsSchema,
+                                    ServerStatus, ServerUpdateSchema)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/servers", tags=["VPN серверы"])
 

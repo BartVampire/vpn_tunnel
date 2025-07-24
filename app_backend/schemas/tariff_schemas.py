@@ -1,9 +1,8 @@
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from pydantic import ConfigDict, Field, field_validator, model_validator
-
 from models.tariff.tariff_model import TariffPeriod
+from pydantic import ConfigDict, Field, field_validator, model_validator
 from schemas.base_schemas import BaseModelSchema, FilterSchema
 
 

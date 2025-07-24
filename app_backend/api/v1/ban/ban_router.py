@@ -1,24 +1,20 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
-from models.ban.ban_orm import ManualBanORM, BlockedUserORM
-from schemas.ban_schemas import (
-    BanFilterSchema,
-    BanStatsSchema,
-    BlockedUserCreateSchema,
-    BlockedUserResponseSchema,
-    ManualBanCreateSchema,
-    ManualBanDetailedResponseSchema,
-    ManualBanResponseSchema,
-    ManualBanUnbanSchema,
-    ManualBanUpdateSchema,
-)
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
+from models.ban.ban_orm import BlockedUserORM, ManualBanORM
+from schemas.ban_schemas import (BanFilterSchema, BanStatsSchema,
+                                 BlockedUserCreateSchema,
+                                 BlockedUserResponseSchema,
+                                 ManualBanCreateSchema,
+                                 ManualBanDetailedResponseSchema,
+                                 ManualBanResponseSchema, ManualBanUnbanSchema,
+                                 ManualBanUpdateSchema)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/bans", tags=["Блокировки"])
 

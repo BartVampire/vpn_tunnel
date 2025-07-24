@@ -1,26 +1,20 @@
-from typing import Dict, List, Any
-
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy import or_
-from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Any, Dict, List
 
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.coupon.coupon_orm import CouponORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.coupon_schemas import (
-    BulkCouponCreateSchema,
-    CouponApplySchema,
-    CouponCreateSchema,
-    CouponFilterSchema,
-    CouponResponseSchema,
-    CouponStatsSchema,
-    CouponStatus,
-    CouponUpdateSchema,
-    CouponUsageResponseSchema,
-    CouponValidateSchema,
-    CouponValidationResultSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.coupon_schemas import (BulkCouponCreateSchema, CouponApplySchema,
+                                    CouponCreateSchema, CouponFilterSchema,
+                                    CouponResponseSchema, CouponStatsSchema,
+                                    CouponStatus, CouponUpdateSchema,
+                                    CouponUsageResponseSchema,
+                                    CouponValidateSchema,
+                                    CouponValidationResultSchema)
+from sqlalchemy import or_
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/coupons", tags=["Купоны"])
 
@@ -149,8 +143,9 @@ async def get_coupons(
 
         # Фильтр по активности
         if filters.is_active:
-            from models.coupon import Coupon
             from datetime import datetime
+
+            from models.coupon import Coupon
 
             query_filters["status"] = CouponStatus.ACTIVE
             complex_filters.extend(

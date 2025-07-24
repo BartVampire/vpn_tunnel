@@ -1,9 +1,8 @@
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from pydantic import ConfigDict, Field, model_validator
-
 from models.notification.notification_model import NotificationType
+from pydantic import ConfigDict, Field, model_validator
 from schemas.base_schemas import BaseModelSchema
 
 

@@ -1,21 +1,16 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.gift.gift_orm import GiftORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.gift_schemas import (
-    GiftActivateSchema,
-    GiftCreateSchema,
-    GiftDetailedResponseSchema,
-    GiftFilterSchema,
-    GiftResponseSchema,
-    GiftStatsSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.gift_schemas import (GiftActivateSchema, GiftCreateSchema,
+                                  GiftDetailedResponseSchema, GiftFilterSchema,
+                                  GiftResponseSchema, GiftStatsSchema)
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/gifts", tags=["Подарки"])
 

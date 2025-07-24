@@ -1,20 +1,15 @@
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 
-from sqlalchemy import and_, func, or_, select
-
 from models.base_abc import BaseORM
 from models.key import Key
 from models.server.server_model import Server, ServerStatus
-from schemas.server_schemas import (
-    ClusterResponseSchema,
-    ServerCreateSchema,
-    ServerHealthCheckSchema,
-    ServerResponseSchema,
-    ServerSelectionSchema,
-    ServerStatsSchema,
-    ServerUpdateSchema,
-)
+from schemas.server_schemas import (ClusterResponseSchema, ServerCreateSchema,
+                                    ServerHealthCheckSchema,
+                                    ServerResponseSchema,
+                                    ServerSelectionSchema, ServerStatsSchema,
+                                    ServerUpdateSchema)
+from sqlalchemy import and_, func, or_, select
 
 
 class ServerORM(BaseORM[Server]):

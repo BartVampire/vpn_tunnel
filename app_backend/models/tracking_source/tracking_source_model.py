@@ -2,10 +2,9 @@
 from enum import Enum
 from typing import TYPE_CHECKING, Optional
 
+from models.base_abc import BaseExtendedModelABC
 from sqlalchemy import BigInteger, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-
-from models.base_abc import BaseExtendedModelABC
 
 if TYPE_CHECKING:
     from models.user import User

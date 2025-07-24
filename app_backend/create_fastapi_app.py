@@ -1,14 +1,10 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
-from fastapi.openapi.docs import (
-    get_redoc_html,
-    get_swagger_ui_html,
-    get_swagger_ui_oauth2_redirect_html,
-)
-from fastapi.responses import ORJSONResponse
-
 from core import db_helper, log, settings
+from fastapi import FastAPI
+from fastapi.openapi.docs import (get_redoc_html, get_swagger_ui_html,
+                                  get_swagger_ui_oauth2_redirect_html)
+from fastapi.responses import ORJSONResponse
 from services.cache.redis_cache import redis_cache_manager
 
 

@@ -1,6 +1,5 @@
-from sqladmin import ModelView
-
 from models import Notification
+from sqladmin import ModelView
 
 
 class NotificationAdmin(ModelView, model=Notification):

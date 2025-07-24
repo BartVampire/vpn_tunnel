@@ -1,22 +1,17 @@
 from datetime import datetime, timedelta
 from typing import List, Optional, Sequence
 
-from sqlalchemy import and_, desc, func, select
-
 from models.base_abc import BaseORM
-from models.notification.notification_model import (
-    Notification,
-    NotificationType,
-)
-from models.user import User
 from models.key import Key
-from schemas.notification_schemas import (
-    NotificationBulkCheckSchema,
-    NotificationCreateSchema,
-    NotificationStatsSchema,
-    NotificationUpdateSchema,
-    UserNotificationReadySchema,
-)
+from models.notification.notification_model import (Notification,
+                                                    NotificationType)
+from models.user import User
+from schemas.notification_schemas import (NotificationBulkCheckSchema,
+                                          NotificationCreateSchema,
+                                          NotificationStatsSchema,
+                                          NotificationUpdateSchema,
+                                          UserNotificationReadySchema)
+from sqlalchemy import and_, desc, func, select
 
 
 class NotificationORM(BaseORM[Notification]):

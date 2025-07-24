@@ -1,20 +1,18 @@
 from typing import Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status, Body
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import (APIRouter, Body, Depends, HTTPException, Path, Query,
+                     status)
 from models.referral.referral_orm import ReferralORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.referral_schemas import (
-    ReferralCreateSchema,
-    ReferralResponseSchema,
-    ReferralStatsSchema,
-    ReferralTreeNodeSchema,
-    ReferralUpdateSchema,
-    TopReferrerSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.referral_schemas import (ReferralCreateSchema,
+                                      ReferralResponseSchema,
+                                      ReferralStatsSchema,
+                                      ReferralTreeNodeSchema,
+                                      ReferralUpdateSchema, TopReferrerSchema)
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/referrals", tags=["Реферальная система"])
 

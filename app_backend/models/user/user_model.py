@@ -1,19 +1,13 @@
 import uuid as uuid_pkg
 from datetime import datetime
-from typing import Optional, TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Optional
 
+from models.base_abc import BaseSoftDeleteModelABC
 from sqlalchemy import BigInteger, Boolean, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from models.base_abc import BaseSoftDeleteModelABC
-
 if TYPE_CHECKING:
-    from models import TrackingSource
-    from models import Payment
-    from models import Key
-    from models import Notification
-    from models import ManualBan
-    from models import BlockedUser
+    from models import Key, Notification, Payment, RefreshToken, TrackingSource
 
 
 class User(BaseSoftDeleteModelABC):
@@ -143,6 +137,11 @@ class User(BaseSoftDeleteModelABC):
         "Gift",
         foreign_keys="Gift.recipient_tg_id",
         back_populates="recipient",
+        cascade="all, delete-orphan",
+    )
+    refresh_tokens: Mapped[List["RefreshToken"]] = relationship(
+        "RefreshToken",
+        back_populates="user",
         cascade="all, delete-orphan",
     )
 

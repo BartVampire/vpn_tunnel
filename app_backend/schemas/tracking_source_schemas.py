@@ -1,9 +1,8 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import ConfigDict, Field, field_validator
-
 from models.tracking_source.tracking_source_model import TrackingSourceType
+from pydantic import ConfigDict, Field, field_validator
 from schemas.base_schemas import BaseModelSchema
 
 

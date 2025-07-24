@@ -1,22 +1,19 @@
 from datetime import datetime
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.notification.notification_model import NotificationType
 from models.notification.notification_orm import NotificationORM
-from schemas.notification_schemas import (
-    NotificationBulkCheckSchema,
-    NotificationCreateSchema,
-    NotificationLogSchema,
-    NotificationResponseSchema,
-    NotificationStatsSchema,
-    NotificationUpdateSchema,
-    UserNotificationReadySchema,
-)
+from schemas.notification_schemas import (NotificationBulkCheckSchema,
+                                          NotificationCreateSchema,
+                                          NotificationLogSchema,
+                                          NotificationResponseSchema,
+                                          NotificationStatsSchema,
+                                          NotificationUpdateSchema,
+                                          UserNotificationReadySchema)
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/notifications", tags=["Уведомления"])
 

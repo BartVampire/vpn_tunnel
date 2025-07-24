@@ -1,7 +1,10 @@
 import os
+from pathlib import Path
 
 from pydantic import BaseModel, Field, PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class RunConfiguration(BaseModel):
@@ -72,6 +75,34 @@ class PasswordWord(BaseModel):
     second_pepper: str = Field(default=os.getenv("fastapi__password__second_pepper"))
 
 
+class JWTConfig(BaseModel):
+    """
+    Настройки для JWT
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__JWT__")
+
+    algorithm: str = "RS256"  # Алгоритм подписи JWT
+    public_key_path: Path = Path(
+        BASE_DIR / "certs/jwt-public.pem"
+    )  # Путь к публичному ключу
+    private_key_path: Path = Path(
+        BASE_DIR / "certs/jwt-private.pem"
+    )  # Путь к приватному ключу
+    access_token_expire_minutes: int = (
+        4320  # Время жизни access токена в минутах (3 дня)
+    )
+    refresh_token_expire_days: int = 40  # Время жизни refresh токена в днях
+
+    def load_jwt_keys(self) -> tuple[bytes, bytes]:
+        """Загрузить JWT ключи из файлов"""
+        with open(self.jwt.public_key_path, "rb") as f:
+            public_key = f.read()
+        with open(self.jwt.private_key_path, "rb") as f:
+            private_key = f.read()
+        return public_key, private_key
+
+
 class DatabaseConfig(BaseModel):
     """
     📦 Конфигурация базы данных
@@ -113,6 +144,7 @@ class Settings(BaseSettings):
         StructlogConfiguration()
     )  # Конфигурация для structlog
     redis: RedisConfiguration = RedisConfiguration()  # Конфигурация для Redis
+    jwt: JWTConfig = JWTConfig()  # Конфигурация для JWT
 
 
 settings = Settings()

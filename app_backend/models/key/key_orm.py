@@ -1,19 +1,14 @@
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional, Sequence
 
-from sqlalchemy import and_, func, select, update
-
 from models.base_abc import BaseORM
 from models.key.key_model import Key, KeyStatus
-
 # TODO Поправить
 # from models.server import Server
 from models.user import User
-from schemas.key_schemas import (
-    KeyCreateSchema,
-    KeyStatsSchema,
-    KeyUpdateSchema,
-)
+from schemas.key_schemas import (KeyCreateSchema, KeyStatsSchema,
+                                 KeyUpdateSchema)
+from sqlalchemy import and_, func, select, update
 
 
 class KeyORM(BaseORM[Key]):

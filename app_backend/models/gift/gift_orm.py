@@ -2,19 +2,14 @@ import secrets
 from datetime import datetime, timedelta
 from typing import Optional, Sequence
 
-from sqlalchemy import desc, func, select
-from sqlalchemy.exc import IntegrityError
-
 from models.base_abc import BaseORM
 from models.gift import Gift
-from models.user import User
 from models.tariff import Tariff
-from schemas.gift_schemas import (
-    GiftActivateSchema,
-    GiftCreateSchema,
-    GiftDetailedResponseSchema,
-    GiftStatsSchema,
-)
+from models.user import User
+from schemas.gift_schemas import (GiftActivateSchema, GiftCreateSchema,
+                                  GiftDetailedResponseSchema, GiftStatsSchema)
+from sqlalchemy import desc, func, select
+from sqlalchemy.exc import IntegrityError
 
 
 class GiftORM(BaseORM[Gift]):

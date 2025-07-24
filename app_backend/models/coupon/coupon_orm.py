@@ -3,19 +3,15 @@ import string
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence
 
+from models.base_abc import BaseORM
+from models.coupon.coupon_model import (Coupon, CouponStatus, CouponType,
+                                        CouponUsage)
+from models.tariff import Tariff
+from schemas.coupon_schemas import (BulkCouponCreateSchema, CouponApplySchema,
+                                    CouponCreateSchema, CouponStatsSchema,
+                                    CouponValidationResultSchema)
 from sqlalchemy import and_, case, func, or_, select, update
 from sqlalchemy.orm import selectinload
-
-from models.base_abc import BaseORM
-from models.coupon.coupon_model import Coupon, CouponStatus, CouponType, CouponUsage
-from models.tariff import Tariff
-from schemas.coupon_schemas import (
-    BulkCouponCreateSchema,
-    CouponApplySchema,
-    CouponCreateSchema,
-    CouponStatsSchema,
-    CouponValidationResultSchema,
-)
 
 
 class CouponORM(BaseORM[Coupon]):

@@ -1,25 +1,18 @@
 from datetime import datetime, timedelta
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.ext.asyncio import AsyncSession
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.key.key_orm import KeyORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.key_schemas import (
-    BulkKeyOperationSchema,
-    KeyCreateSchema,
-    KeyDetailedResponseSchema,
-    KeyFilterSchema,
-    KeyFreezeSchema,
-    KeyRenewSchema,
-    KeyResponseSchema,
-    KeyStatsSchema,
-    KeyStatus,
-    KeyTrafficUpdateSchema,
-    KeyUpdateSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.key_schemas import (BulkKeyOperationSchema, KeyCreateSchema,
+                                 KeyDetailedResponseSchema, KeyFilterSchema,
+                                 KeyFreezeSchema, KeyRenewSchema,
+                                 KeyResponseSchema, KeyStatsSchema, KeyStatus,
+                                 KeyTrafficUpdateSchema, KeyUpdateSchema)
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/keys", tags=["VPN ключи"])
 

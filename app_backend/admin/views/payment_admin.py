@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import Payment
+from sqladmin import ModelView
 
 
 class PaymentAdmin(ModelView, model=Payment):

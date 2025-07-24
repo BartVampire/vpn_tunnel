@@ -1,20 +1,11 @@
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from enum import Enum
 from typing import Optional
 
-from sqlalchemy import (
-    JSON,
-    BigInteger,
-    Boolean,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-    DateTime,
-)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
 from models.base_abc import BaseExtendedModelABC
+from sqlalchemy import (JSON, BigInteger, Boolean, DateTime, ForeignKey,
+                        Integer, String, Text)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 class KeyStatus(str, Enum):

@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import Key
+from sqladmin import ModelView
 
 
 class KeyAdmin(ModelView, model=Key):

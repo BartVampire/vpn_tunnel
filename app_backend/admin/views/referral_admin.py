@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import Referral
+from sqladmin import ModelView
 
 
 class ReferralAdmin(ModelView, model=Referral):

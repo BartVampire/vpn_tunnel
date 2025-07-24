@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import Server
+from sqladmin import ModelView
 
 
 class ServerAdmin(ModelView, model=Server):

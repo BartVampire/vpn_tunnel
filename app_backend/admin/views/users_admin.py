@@ -1,6 +1,5 @@
-from sqladmin import ModelView
-
 from models import User
+from sqladmin import ModelView
 
 
 class UsersAdminView(ModelView, model=User):

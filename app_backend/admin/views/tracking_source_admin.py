@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models.tracking_source import TrackingSource
+from sqladmin import ModelView
 
 
 class TrackingSourceAdmin(ModelView, model=TrackingSource):

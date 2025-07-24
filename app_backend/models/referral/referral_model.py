@@ -1,19 +1,10 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import (
-    JSON,
-    BigInteger,
-    Boolean,
-    DateTime,
-    ForeignKey,
-    Integer,
-    String,
-    UniqueConstraint,
-)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
 from models.base_abc import BaseExtendedModelABC
+from sqlalchemy import (JSON, BigInteger, Boolean, DateTime, ForeignKey,
+                        Integer, String, UniqueConstraint)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 class Referral(BaseExtendedModelABC):

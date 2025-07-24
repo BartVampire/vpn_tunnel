@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import CouponUsage
+from sqladmin import ModelView
 
 
 class CouponUsageAdmin(ModelView, model=CouponUsage):

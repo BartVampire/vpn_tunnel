@@ -1,11 +1,10 @@
 import datetime
 
+from core import settings
 from sqlalchemy import Boolean, DateTime, MetaData, func
 from sqlalchemy.ext.asyncio import AsyncAttrs
 from sqlalchemy.orm import (DeclarativeBase, Mapped, declared_attr,
                             mapped_column)
-
-from core import settings
 from utils import camel_case_to_snake_case
 
 

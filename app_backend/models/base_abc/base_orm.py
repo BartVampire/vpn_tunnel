@@ -1,14 +1,13 @@
 from typing import Any, Generic, Sequence, Type, TypeVar
 
+from core import log as logger
 from fastapi import HTTPException, status
+from models.base_abc import BaseModelABC
+from schemas import BaseModelSchema
 from sqlalchemy import Executable, Result, and_, func, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
-
-from core import log as logger
-from models.base_abc import BaseModelABC
-from schemas import BaseModelSchema
 
 # Определяем переменную типа M, которая может быть любым классом, наследующим от BaseModelABC
 M = TypeVar("M", bound=BaseModelABC)

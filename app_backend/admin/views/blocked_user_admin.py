@@ -1,6 +1,5 @@
-from sqladmin import ModelView
-
 from models import BlockedUser
+from sqladmin import ModelView
 
 
 class BlockedUserAdmin(ModelView, model=BlockedUser):

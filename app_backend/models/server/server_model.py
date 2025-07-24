@@ -2,19 +2,10 @@ from datetime import datetime
 from enum import Enum
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (
-    JSON,
-    Boolean,
-    Integer,
-    String,
-    Text,
-    UniqueConstraint,
-    BigInteger,
-    DateTime,
-)
-from sqlalchemy.orm import Mapped, mapped_column
-
 from models.base_abc import BaseExtendedModelABC
+from sqlalchemy import (JSON, BigInteger, Boolean, DateTime, Integer, String,
+                        Text, UniqueConstraint)
+from sqlalchemy.orm import Mapped, mapped_column
 
 if TYPE_CHECKING:
     from models.key import Key

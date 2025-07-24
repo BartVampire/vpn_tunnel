@@ -1,19 +1,10 @@
 from enum import Enum
 from typing import Optional
 
-from sqlalchemy import (
-    DECIMAL,
-    JSON,
-    BigInteger,
-    Boolean,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
 from models.base_abc import BaseExtendedModelABC
+from sqlalchemy import (DECIMAL, JSON, BigInteger, Boolean, ForeignKey,
+                        Integer, String, Text)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 class PaymentStatus(str, Enum):

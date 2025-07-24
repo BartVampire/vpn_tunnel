@@ -2,21 +2,10 @@ from datetime import datetime, timedelta
 from enum import Enum
 from typing import Optional
 
-from sqlalchemy import (
-    JSON,
-    BigInteger,
-    Boolean,
-    DateTime,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-    UniqueConstraint,
-    func,
-)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
 from models.base_abc import BaseModelABC
+from sqlalchemy import (JSON, BigInteger, Boolean, DateTime, ForeignKey,
+                        Integer, String, Text, UniqueConstraint, func)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 class NotificationType(str, Enum):

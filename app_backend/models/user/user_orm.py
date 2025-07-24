@@ -1,8 +1,7 @@
 from fastapi import HTTPException, status
-from sqlalchemy import Executable, Result, select, update
-
 from models.base_abc import BaseORM
 from schemas import UserCreateSchema, UserUpdateSchema
+from sqlalchemy import Executable, Result, select, update
 
 from .user_model import User
 

@@ -1,17 +1,12 @@
 from contextlib import contextmanager
 from typing import AsyncGenerator, Generator
 
-from sqlalchemy import text, make_url, Engine
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.ext.asyncio import (
-    AsyncEngine,
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
-)
-from sqlalchemy.orm import sessionmaker, Session
-
 from core.structlog_config import log as logger
+from sqlalchemy import Engine, make_url, text
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.ext.asyncio import (AsyncEngine, AsyncSession,
+                                    async_sessionmaker, create_async_engine)
+from sqlalchemy.orm import Session, sessionmaker
 
 from .config import settings
 
@@ -99,7 +94,8 @@ class DatabaseHelper:
         url_obj = make_url(self.url)
         if url_obj.drivername.endswith("+asyncpg"):
             url_obj = url_obj.set(drivername="postgresql+psycopg")
-        from sqlalchemy import create_engine  # локальный импорт, чтобы не тянуть зря
+        from sqlalchemy import \
+            create_engine  # локальный импорт, чтобы не тянуть зря
 
         return create_engine(
             url_obj,

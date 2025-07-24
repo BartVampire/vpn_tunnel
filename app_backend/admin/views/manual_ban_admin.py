@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models.ban import ManualBan
+from sqladmin import ModelView
 
 
 class ManualBanAdmin(ModelView, model=ManualBan):

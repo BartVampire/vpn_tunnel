@@ -1,9 +1,8 @@
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
-from pydantic import ConfigDict, Field, field_validator, model_validator
-
 from models.key.key_model import KeyStatus, KeyType
+from pydantic import ConfigDict, Field, field_validator, model_validator
 from schemas.base_schemas import BaseModelSchema, FilterSchema
 
 

@@ -1,5 +1,5 @@
-from sqladmin import ModelView
 from models import Tariff
+from sqladmin import ModelView
 
 
 class TariffAdmin(ModelView, model=Tariff):

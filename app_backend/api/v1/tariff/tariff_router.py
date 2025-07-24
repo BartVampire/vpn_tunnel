@@ -1,22 +1,17 @@
 from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy import select, func
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.tariff.tariff_orm import TariffORM
-from schemas.base_schemas import PaginationRequestSchema, PaginationResponseSchema
-from schemas.tariff_schemas import (
-    TariffCreateSchema,
-    TariffFilterSchema,
-    TariffGroupSchema,
-    TariffPriceUpdateSchema,
-    TariffResponseSchema,
-    TariffUpdateSchema,
-)
+from schemas.base_schemas import (PaginationRequestSchema,
+                                  PaginationResponseSchema)
+from schemas.tariff_schemas import (TariffCreateSchema, TariffFilterSchema,
+                                    TariffGroupSchema, TariffPriceUpdateSchema,
+                                    TariffResponseSchema, TariffUpdateSchema)
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/tariffs", tags=["Тарифы"])
 

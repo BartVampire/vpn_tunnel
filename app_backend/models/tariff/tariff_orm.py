@@ -1,18 +1,12 @@
 from typing import List, Sequence
 
-from sqlalchemy import and_, func, select
-
 from models.base_abc import BaseORM
-
 # from models.server import Server
 from models.tariff.tariff_model import Tariff
-from schemas.tariff_schemas import (
-    TariffCreateSchema,
-    TariffGroupSchema,
-    TariffPriceUpdateSchema,
-    TariffResponseSchema,
-    TariffUpdateSchema,
-)
+from schemas.tariff_schemas import (TariffCreateSchema, TariffGroupSchema,
+                                    TariffPriceUpdateSchema,
+                                    TariffResponseSchema, TariffUpdateSchema)
+from sqlalchemy import and_, func, select
 
 
 class TariffORM(BaseORM[Tariff]):

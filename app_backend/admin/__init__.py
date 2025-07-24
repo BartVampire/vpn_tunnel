@@ -1,18 +1,7 @@
-from .views import (
-    UsersAdminView,
-    TrackingSourceAdmin,
-    TariffAdmin,
-    ServerAdmin,
-    PaymentAdmin,
-    KeyAdmin,
-    CouponAdmin,
-    CouponUsageAdmin,
-    ReferralAdmin,
-    NotificationAdmin,
-    ManualBanAdmin,
-    BlockedUserAdmin,
-    GiftAdmin,
-)
+from .views import (BlockedUserAdmin, CouponAdmin, CouponUsageAdmin, GiftAdmin,
+                    KeyAdmin, ManualBanAdmin, NotificationAdmin, PaymentAdmin,
+                    ReferralAdmin, RefreshTokensAdminView, ServerAdmin,
+                    TariffAdmin, TrackingSourceAdmin, UsersAdminView)
 
 views = [
     UsersAdminView,
@@ -28,4 +17,5 @@ views = [
     ManualBanAdmin,
     BlockedUserAdmin,
     GiftAdmin,
+    RefreshTokensAdminView,
 ]

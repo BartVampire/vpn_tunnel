@@ -1,18 +1,14 @@
 from datetime import datetime, timedelta
 from typing import Optional, Sequence
 
-from sqlalchemy import desc, func, select
-
 from models.ban import BlockedUser, ManualBan
 from models.base_abc import BaseORM
 from models.user import User
-from schemas.ban_schemas import (
-    BanStatsSchema,
-    BlockedUserCreateSchema,
-    ManualBanCreateSchema,
-    ManualBanDetailedResponseSchema,
-    ManualBanUnbanSchema,
-)
+from schemas.ban_schemas import (BanStatsSchema, BlockedUserCreateSchema,
+                                 ManualBanCreateSchema,
+                                 ManualBanDetailedResponseSchema,
+                                 ManualBanUnbanSchema)
+from sqlalchemy import desc, func, select
 
 
 class ManualBanORM(BaseORM[ManualBan]):

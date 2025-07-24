@@ -1,15 +1,14 @@
 import traceback
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import ValidationError
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from models.user import UserORM
+from pydantic import ValidationError
 from schemas import UserCreateSchema, UserResponseSchema, UserUpdateSchema
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/user", tags=["Пользователи"])
 

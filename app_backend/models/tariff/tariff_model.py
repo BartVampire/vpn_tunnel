@@ -1,22 +1,14 @@
 from enum import Enum
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (
-    JSON,
-    BigInteger,
-    Boolean,
-    Integer,
-    String,
-    Text,
-    UniqueConstraint,
-)
+from models.base_abc import BaseExtendedModelABC
+from sqlalchemy import (JSON, BigInteger, Boolean, Integer, String, Text,
+                        UniqueConstraint)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from models.base_abc import BaseExtendedModelABC
-
 if TYPE_CHECKING:
-    from models.payment.payment_model import Payment
     from models.key.key_model import Key
+    from models.payment.payment_model import Payment
 
 
 class TariffPeriod(str, Enum):

@@ -1,20 +1,15 @@
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from core import db_helper
 from core import log as logger
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from models.tracking_source.tracking_source_orm import TrackingSourceORM
 from schemas.tracking_source_schemas import (
-    TrackingSourceCreateSchema,
-    TrackingSourceDetailedResponseSchema,
-    TrackingSourceResponseSchema,
-    TrackingSourceType,
-    TrackingSourceUpdateSchema,
-    TrackingSourceWithStatsSchema,
-)
+    TrackingSourceCreateSchema, TrackingSourceDetailedResponseSchema,
+    TrackingSourceResponseSchema, TrackingSourceType,
+    TrackingSourceUpdateSchema, TrackingSourceWithStatsSchema)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/tracking-sources", tags=["Источники трафика"])
 

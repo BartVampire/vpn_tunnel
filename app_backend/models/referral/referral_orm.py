@@ -1,20 +1,14 @@
 from datetime import datetime
 from typing import Dict, List, Optional, Sequence
 
-from sqlalchemy import case, desc, func, select, text
-
 from models.base_abc import BaseORM
 from models.referral import Referral
-
 from models.user import User
-
-from schemas.referral_schemas import (
-    ReferralCreateSchema,
-    ReferralStatsSchema,
-    ReferralTreeNodeSchema,
-    ReferralUpdateSchema,
-    TopReferrerSchema,
-)
+from schemas.referral_schemas import (ReferralCreateSchema,
+                                      ReferralStatsSchema,
+                                      ReferralTreeNodeSchema,
+                                      ReferralUpdateSchema, TopReferrerSchema)
+from sqlalchemy import case, desc, func, select, text
 
 
 class ReferralORM(BaseORM[Referral]):
