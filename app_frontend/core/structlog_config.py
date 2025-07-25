@@ -4,11 +4,15 @@ from typing import Any
 
 import structlog
 from structlog import BoundLogger
-from structlog.processors import (CallsiteParameter, CallsiteParameterAdder,
-                                  TimeStamper, add_log_level)
+from structlog.processors import (
+    CallsiteParameter,
+    CallsiteParameterAdder,
+    TimeStamper,
+    add_log_level,
+)
 from structlog.stdlib import LoggerFactory, add_logger_name
 
-from .config import settings
+from .configs import settings
 
 # # Задаем директорию проекта
 # BASE_DIR = Path(__file__).resolve().parent.parent

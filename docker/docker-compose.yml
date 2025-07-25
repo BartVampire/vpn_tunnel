@@ -43,26 +43,13 @@ services:
     image: redis:8.0.0-alpine
     env_file:
       - ../app_backend/.env
-    command:
-      - redis-server
-      - "--protected-mode"
-      - "yes"
-      - "--bind"
-      - "127.0.0.1"
-      - "--port"
-      - "63799"
-      - "--requirepass"
-      - "${FASTAPI__REDIS__PASSWORD}"
-      - "--appendonly"
-      - "yes"
+    command: ["redis-server", "/etc/redis.conf"]
     ports:
       - "63799:63799"
     restart: always
-    environment:
-      - REDIS_PASSWORD=${FASTAPI__REDIS__PASSWORD}
     volumes:
       - ./data/redis_data:/data
-      - ./containers/redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - ./containers/redis/redis.conf:/etc/redis.conf
 
 volumes:
   db_data:

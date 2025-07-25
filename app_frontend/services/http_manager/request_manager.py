@@ -57,7 +57,7 @@ class HTTPClient:
         """Инициализация сессии"""
         if not self._session:
             connector = aiohttp.TCPConnector(
-                limit=100, limit_per_host=30, ttl_dns_cache=300
+                limit=200, limit_per_host=30, ttl_dns_cache=300
             )
             self._session = aiohttp.ClientSession(
                 connector=connector, timeout=self.timeout

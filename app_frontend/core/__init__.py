@@ -1,4 +1,4 @@
-from structlog_config import log
+from .structlog_config import log
 
 from .configs import settings
 

@@ -1,9 +1,20 @@
+from typing import Optional
+
+from app_backend.services.auth import telegram_auth_service
 from core import db_helper
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from models.token.token_orm import RefreshTokenORM
+from models.user import UserORM
+from schemas import UserCreateSchema
 from schemas.base_schemas import SuccessSchema
-from schemas.token_schemas import (RefreshTokenRequestSchema,
-                                   TokenRequestSchema, TokenResponseSchema)
+from schemas.token_schemas import (
+    RefreshTokenRequestSchema,
+    TokenRequestSchema,
+    TokenResponseSchema,
+    TelegramAuthSchema,
+)
 from services.auth.auth_service import auth_service
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -159,4 +170,140 @@ async def verify_token(credentials: HTTPAuthorizationCredentials = Depends(secur
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Невалидный токен"
+        )
+
+
+@router.post(
+    "/telegram/auth",
+    summary="🔐 Telegram аутентификация",
+    response_model=TokenResponseSchema,
+    status_code=status.HTTP_200_OK,
+    responses={
+        200: {"description": "Успешная аутентификация"},
+        401: {"description": "Невалидная подпись"},
+        404: {"description": "Пользователь не найден"},
+        500: {"description": "Внутренняя ошибка сервера"},
+    },
+)
+async def telegram_auth(
+    data: TelegramAuthSchema,
+    request: Request,
+    db: AsyncSession = Depends(db_helper.session_getter),
+):
+    """
+    Аутентификация через Telegram Web App или Login Widget
+    с проверкой HMAC подписи
+    """
+    # Проверяем HMAC подпись
+    verified_data = telegram_auth_service.verify_telegram_webapp_data(data.init_data)
+
+    # Извлекаем данные пользователя
+    user_data = verified_data.get("user", {})
+    telegram_id = user_data.get("id")
+
+    if not telegram_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Отсутствует ID пользователя",
+        )
+
+    # Проверяем/создаем пользователя
+    user_orm = UserORM(session=db)
+    user = await user_orm.get_by_telegram_id(telegram_id)
+
+    if not user:
+        # Создаем нового пользователя
+        user_create = UserCreateSchema.model_validate(
+            {
+                "telegram_id": telegram_id,
+                "username": user_data.get("username"),
+                "first_name": user_data.get("first_name"),
+                "last_name": user_data.get("last_name"),
+                "language_code": user_data.get("language_code"),
+                "is_bot": False,
+                "source_code": verified_data.get("start_param"),
+            }
+        )
+        user = await user_orm.create_object(user_create)
+    # Выдаем токены
+    return await auth_service.authenticate_user(
+        telegram_id=telegram_id,
+        device_fingerprint=data.device_fingerprint,
+        request=request,
+        db=db,
+    )
+
+
+@router.post(
+    "/telegram/refresh-or-auth",
+    summary="🔄 Обновить токен или аутентифицировать",
+    response_model=TokenResponseSchema,
+    status_code=status.HTTP_200_OK,
+    responses={
+        200: {"description": "Токены получены"},
+        401: {"description": "Требуется повторная аутентификация"},
+        500: {"description": "Внутренняя ошибка сервера"},
+    },
+)
+async def refresh_or_authenticate(
+    telegram_id: int,
+    device_fingerprint: Optional[str] = None,
+    request: Request = None,
+    db: AsyncSession = Depends(db_helper.session_getter),
+):
+    """
+    Проверяет наличие активного refresh токена.
+    Если есть - выдает новый access токен.
+    Если нет - возвращает 401 для deep link аутентификации.
+
+    Используется frontend сервисом для автоматического получения токенов.
+    """
+    try:
+        # Проверяем существование пользователя
+        user_orm = UserORM(session=db)
+        user = await user_orm.get_by_telegram_id(telegram_id)
+
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Пользователь не найден"
+            )
+
+        # Проверяем наличие активного refresh токена
+        token_orm = RefreshTokenORM(session=db)
+        active_token = await token_orm.get_active_token(
+            telegram_id=telegram_id, device_fingerprint=device_fingerprint
+        )
+
+        if not active_token:
+            # Нет активного токена - требуется аутентификация
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Требуется аутентификация через Telegram",
+                headers={
+                    "X-Auth-Required": "telegram",
+                    "X-Deep-Link": telegram_auth_service.generate_deep_link(
+                        start_param=f"auth_{telegram_id}"
+                    ),
+                },
+            )
+
+        # Обновляем токены
+        return await auth_service.refresh_access_token(
+            refresh_token=active_token.token,
+            device_fingerprint=device_fingerprint,
+            request=request,
+            db=db,
+        )
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error(
+            "Ошибка при проверке/обновлении токена",
+            exc_info=exc,
+            extra={"telegram_id": telegram_id},
+        )
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Внутренняя ошибка сервера",
         )
