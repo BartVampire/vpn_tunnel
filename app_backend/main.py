@@ -36,8 +36,6 @@ admin = Admin(
 for admin_view in views:
     admin.add_view(admin_view)
 
-print(f"Роутеры: {main_app.routes}")
-
 
 async def validation_exception_handler(
     request: Request, exc: RequestValidationError

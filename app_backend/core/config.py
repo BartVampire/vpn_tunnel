@@ -165,6 +165,17 @@ class MonitoringConfig(BaseModel):
     sentry_profiles_sample_rate: float = Field(default=0.2, ge=0.0, le=1.0)
 
 
+class TelegramConfig(BaseModel):
+    """
+    Настройки для Telegram бота
+    """
+
+    model_config = SettingsConfigDict(env_prefix="FASTAPI__TELEGRAM__")
+
+    bot_token: str = "BOT_TOKEN"  # Токен бота
+    bot_username: str = "BOT_USERNAME"  # Имя бота
+
+
 class Settings(BaseSettings):
     """
     ⚙️ Настройки приложения
@@ -188,6 +199,7 @@ class Settings(BaseSettings):
     jwt: JWTConfig = JWTConfig()  # Конфигурация для JWT
     monitoring: MonitoringConfig = MonitoringConfig()  # Конфигурация для мониторинга
     metrics: MetricsConfig = MetricsConfig()  # Конфигурация для метрик
+    telegram: TelegramConfig = TelegramConfig()
 
 
 settings = Settings()

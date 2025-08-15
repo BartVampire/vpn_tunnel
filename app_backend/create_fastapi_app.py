@@ -2,10 +2,17 @@ from contextlib import asynccontextmanager
 
 from core import db_helper, log, settings
 from fastapi import FastAPI
-from fastapi.openapi.docs import (get_redoc_html, get_swagger_ui_html,
-                                  get_swagger_ui_oauth2_redirect_html)
+from fastapi.openapi.docs import (
+    get_redoc_html,
+    get_swagger_ui_html,
+    get_swagger_ui_oauth2_redirect_html,
+)
 from fastapi.responses import ORJSONResponse
 from services.cache.redis_cache import redis_cache_manager
+from services.background_tasks.vpn_background_tasks import (
+    start_vpn_background_tasks,
+    stop_vpn_background_tasks,
+)
 
 
 @asynccontextmanager
@@ -23,12 +30,14 @@ async def lifespan(app: FastAPI):  # pylint: disable=unused-argument
 
     # Запуск приложения
     log.info("Запуск приложения... starting server... :D")
+    await start_vpn_background_tasks()
     await redis_cache_manager.connect()
     yield
     # Остановка приложения
     log.info("Завершение приложения... stopping server... Done!  :D")
     await db_helper.dispose()  # Закрытие соединения с базой данных
     await redis_cache_manager.disconnect()
+    await stop_vpn_background_tasks()
 
 
 def register_static_docs_routes(app: FastAPI):
